@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* Main card container */
+.table-container {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffffdd;
+    padding: 25px 35px;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    backdrop-filter: blur(6px);
+    overflow-x: auto;
+}
+
+/* Title */
+.table-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #333;
+}
+
+/* Table styling */
+.table-container table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table headers */
+.table-container th {
+    background-color: #007bff;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* Table rows */
+.table-container td {
+    padding: 12px;
+    text-align: center;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+}
+
+/* Hover effect */
+.table-container tr:hover td {
+    background: #f3f7ff;
+}
+
+/* Edit Button */
+.action-btn-edit-btn {
+    padding: 8px 15px;
+    background: #28a745;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+    margin-right: 5px;
+}
+
+.action-btn-edit-btn:hover {
+    background: #1e7e34;
+    transform: translateY(-2px);
+}
+
+/* Delete Button */
+.action-btn-delete-btn {
+    padding: 8px 15px;
+    background: #dc3545;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.action-btn-delete-btn:hover {
+    background: #b52a36;
+    transform: translateY(-2px);
+}
+
+/* Back button */
+.back {
+    margin-top: 20px;
+    padding: 10px 22px;
+    font-size: 16px;
+    background: #007bff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: inline-block;
+}
+
+.back:hover {
+    background: #0056d6;
+    transform: translateY(-2px);
+}
+
+/* Responsive: collapse table on small screens */
+@media (max-width: 720px) {
+    .table-container table, 
+    .table-container th, 
+    .table-container td {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+
+    
+</style>
+</head>
+<body>
+<div class="table-container">
+    <h1>Manage Employee Records</h1>
+    
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th>DOJ</th>
+            <th>Actions</th>   
+        </tr>
+      <!--   <tr th:each="emp:${list}">
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.mobile}"></td>
+            <td th:text="${emp.salary}"></td>
+            <td th:text="${emp.department}"></td>
+            <td th:text="${emp.doj}"></td>  
+            <td>
+               <a th:href="'/edit/'+${emp.id}"> <button class="action-btn-edit-btn">Edit</button></a>
+                <a th:href="'/delete/'+${emp.id}"><button class="action-btn-delete-btn">Delete</button></a>
+            </td> -->
+                        <tr th:each="emp:${list}">
+             <td th:text="${emp.name}"></td>
+             <td th:text="${emp.mobile}"></td>
+             <td th:text="${emp.salary}"></td>
+             <td th:text="${emp.department}"></td>
+             <td th:text="${emp.doj}"></td>  
+          <td>
+               <a th:href="'/edit/'+${emp.id}"> <button class="action-btn-edit-btn">Edit</button></a>
+               <a th:href="'/delete/'+${emp.id}"><button class="action-btn-delete-btn">Delete</button></a>
+          </td>
+        </tr>
+    </table>
+    
+    <div style="text-align:center;">
+        <button class="back" onclick="window.location.href='/'">Back</button>
+    </div>
+</div>
+
+<script th:if="${message}">
+    alert("[[${message}]]");
+</script>
+
+</body>
+</html>
